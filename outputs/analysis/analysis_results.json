@@ -1,0 +1,267 @@
+{
+  "timestamp": "2026-06-24T22:16:56.609485",
+  "pipeline": {
+    "total_apprehensions": 67337,
+    "avg_cbp_custody": 171.5,
+    "total_transfers": 92641,
+    "avg_hhs_care": 6061.3,
+    "total_discharges": 124853,
+    "overall_throughput": 1.8542
+  },
+  "transfer_efficiency": {
+    "mean": 0.691,
+    "median": 0.7045,
+    "std": 0.3098,
+    "min": 0.0,
+    "max": 2.3,
+    "cv": 44.83,
+    "monthly_trend": {
+      "2023-01": 0.8727,
+      "2023-02": 0.8699,
+      "2023-03": 0.7523,
+      "2023-04": 0.7744,
+      "2023-05": 0.8474,
+      "2023-06": 0.8519,
+      "2023-07": 0.7854,
+      "2023-08": 0.7747,
+      "2023-09": 0.7448,
+      "2023-10": 0.9263,
+      "2023-11": 0.8844,
+      "2023-12": 0.8915,
+      "2024-01": 0.8145,
+      "2024-02": 0.7284,
+      "2024-03": 0.7945,
+      "2024-04": 0.7769,
+      "2024-05": 0.7369,
+      "2024-06": 0.8358,
+      "2024-07": 0.854,
+      "2024-08": 0.7385,
+      "2024-09": 0.7707,
+      "2024-10": 0.7882,
+      "2024-11": 0.7785,
+      "2024-12": 0.7759,
+      "2025-01": 0.9161,
+      "2025-02": 0.9082,
+      "2025-03": 0.429,
+      "2025-04": 0.4306,
+      "2025-05": 0.446,
+      "2025-06": 0.4406,
+      "2025-07": 0.3055,
+      "2025-08": 0.3109,
+      "2025-09": 0.3434,
+      "2025-10": 0.3942,
+      "2025-11": 0.2862,
+      "2025-12": 0.2563
+    },
+    "quarterly_trend": {
+      "2023-Q1": 0.8218,
+      "2023-Q2": 0.8245,
+      "2023-Q3": 0.769,
+      "2023-Q4": 0.9018,
+      "2024-Q1": 0.7805,
+      "2024-Q2": 0.7831,
+      "2024-Q3": 0.789,
+      "2024-Q4": 0.7808,
+      "2025-Q1": 0.7436,
+      "2025-Q2": 0.4383,
+      "2025-Q3": 0.3204,
+      "2025-Q4": 0.3193
+    }
+  },
+  "discharge_outcome": {
+    "mean": 0.023737,
+    "median": 0.026297,
+    "std": 0.01331,
+    "min": 0.0,
+    "max": 0.066403,
+    "best_month": "2023-03",
+    "best_month_value": 0.035613,
+    "worst_month": "2025-11",
+    "worst_month_value": 0.003614
+  },
+  "pipeline_throughput": {
+    "final_throughput": 1.8542,
+    "mean": 2.2676,
+    "trend": "Declining"
+  },
+  "backlog": {
+    "mean_backlog": 42.83,
+    "max_backlog": 304.0,
+    "min_backlog": -73.0,
+    "severity_distribution": {
+      "Medium": 356,
+      "Low": 185,
+      "High": 179
+    },
+    "high_backlog_pct": 24.86,
+    "high_backlog_start": "2023-02-09",
+    "high_backlog_end": "2024-12-24"
+  },
+  "temporal": {
+    "weekday_vs_weekend": {
+      "Apprehended_CBP": {
+        "0": 94.6881,
+        "1": 88.2385
+      },
+      "Transferred_Out_CBP": {
+        "0": 128.361,
+        "1": 130.0615
+      },
+      "Discharged_HHS": {
+        "0": 166.1949,
+        "1": 206.1385
+      },
+      "Transfer_Efficiency_Ratio": {
+        "0": 0.689,
+        "1": 0.7001
+      },
+      "Discharge_Effectiveness_Index": {
+        "0": 0.0227,
+        "1": 0.0284
+      }
+    },
+    "day_of_week": {
+      "Apprehended_CBP": {
+        "Friday": 44.5,
+        "Monday": 93.78,
+        "Sunday": 88.24,
+        "Thursday": 94.69,
+        "Tuesday": 97.11,
+        "Wednesday": 93.8
+      },
+      "Transferred_Out_CBP": {
+        "Friday": 110.0,
+        "Monday": 123.73,
+        "Sunday": 130.06,
+        "Thursday": 133.41,
+        "Tuesday": 124.86,
+        "Wednesday": 131.67
+      },
+      "Discharged_HHS": {
+        "Friday": 144.0,
+        "Monday": 157.56,
+        "Sunday": 206.14,
+        "Thursday": 205.69,
+        "Tuesday": 136.11,
+        "Wednesday": 166.01
+      }
+    },
+    "monthly_patterns": {
+      "Apprehended_CBP": {
+        "1": 70.2885,
+        "2": 115.7759,
+        "3": 97.1774,
+        "4": 102.1515,
+        "5": 105.8361,
+        "6": 90.9138,
+        "7": 87.1587,
+        "8": 93.4576,
+        "9": 98.1111,
+        "10": 68.5938,
+        "11": 87.7931,
+        "12": 103.625
+      },
+      "Transfer_Efficiency_Ratio": {
+        "1": 0.8664,
+        "2": 0.8336,
+        "3": 0.6519,
+        "4": 0.6554,
+        "5": 0.6909,
+        "6": 0.7255,
+        "7": 0.6483,
+        "8": 0.6058,
+        "9": 0.6137,
+        "10": 0.7064,
+        "11": 0.6538,
+        "12": 0.676
+      },
+      "Discharge_Effectiveness_Index": {
+        "1": 0.032,
+        "2": 0.0292,
+        "3": 0.0242,
+        "4": 0.022,
+        "5": 0.0234,
+        "6": 0.0247,
+        "7": 0.023,
+        "8": 0.0225,
+        "9": 0.0209,
+        "10": 0.0218,
+        "11": 0.0206,
+        "12": 0.0222
+      }
+    }
+  },
+  "stability": {
+    "overall_stability_score": 75.13,
+    "dei_std": 0.01331,
+    "dei_cv": 56.07,
+    "most_stable_month": "2025-12",
+    "least_stable_month": "2023-01"
+  },
+  "advanced": {
+    "In_HHS_Care_trend": {
+      "slope": -11.44992538,
+      "r_squared": 0.7066,
+      "p_value": 0.0,
+      "direction": "Decreasing"
+    },
+    "Transfer_Efficiency_Ratio_trend": {
+      "slope": -0.00076289,
+      "r_squared": 0.2623,
+      "p_value": 0.0,
+      "direction": "Decreasing"
+    },
+    "Discharge_Effectiveness_Index_trend": {
+      "slope": -4.961e-05,
+      "r_squared": 0.6009,
+      "p_value": 0.0,
+      "direction": "Decreasing"
+    },
+    "yearly_variance": {
+      "Apprehended_CBP": {
+        "2023": 2872.163,
+        "2024": 2538.6268,
+        "2025": 307.5787
+      },
+      "In_HHS_Care": {
+        "2023": 2523631.7718,
+        "2024": 1148930.1184,
+        "2025": 708044.0531
+      },
+      "Transfer_Efficiency_Ratio": {
+        "2023": 0.0626,
+        "2024": 0.0392,
+        "2025": 0.1075
+      }
+    },
+    "change_points_count": 36,
+    "change_point_dates": [
+      "2023-01-22",
+      "2023-01-23",
+      "2023-01-24",
+      "2023-08-16",
+      "2023-08-17",
+      "2023-08-20",
+      "2023-08-21",
+      "2023-08-22",
+      "2023-08-23",
+      "2023-08-24"
+    ],
+    "seasonal_strength": 0.3107,
+    "avg_rolling_cv": 0.0597
+  },
+  "kpi_summary": {
+    "Transfer Efficiency Ratio (Mean)": 0.691,
+    "Discharge Effectiveness Index (Mean)": 0.023737,
+    "Pipeline Throughput (Final)": 1.8542,
+    "Backlog Accumulation Rate (Mean)": 42.83,
+    "Outcome Stability Score": 75.13,
+    "Care Load Ratio (Mean)": 63.34,
+    "Total Apprehensions": 67337,
+    "Total Transfers": 92641,
+    "Total Discharges": 124853,
+    "Avg CBP Custody": 171.5,
+    "Avg HHS Care": 6061.3,
+    "Overall Throughput": 1.8542
+  }
+}
