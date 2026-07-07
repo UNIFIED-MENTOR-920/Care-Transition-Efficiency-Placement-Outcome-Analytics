@@ -16,7 +16,43 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import seaborn as sns
-from scipy import stats
+class CustomStats:
+    @staticmethod
+    def linregress(x, y):
+        x = np.asarray(x, dtype=float)
+        y = np.asarray(y, dtype=float)
+        n = len(x)
+        if n < 2:
+            return 0.0, np.mean(y) if n > 0 else 0.0, 0.0, 1.0, 0.0
+        x_mean = np.mean(x)
+        y_mean = np.mean(y)
+        x_dev = x - x_mean
+        y_dev = y - y_mean
+        ss_x = np.sum(x_dev ** 2)
+        ss_y = np.sum(y_dev ** 2)
+        ss_xy = np.sum(x_dev * y_dev)
+        if ss_x == 0:
+            return 0.0, y_mean, 0.0, 1.0, 0.0
+        slope = ss_xy / ss_x
+        intercept = y_mean - slope * x_mean
+        r = 0.0
+        if ss_y > 0:
+            r = ss_xy / np.sqrt(ss_x * ss_y)
+        y_pred = intercept + slope * x
+        residuals = y - y_pred
+        rss = np.sum(residuals ** 2)
+        if n > 2 and ss_x > 0:
+            s_err = np.sqrt(rss / (n - 2))
+            se = s_err / np.sqrt(ss_x)
+            t_stat = r * np.sqrt((n - 2) / (1.0 - r**2 + 1e-15))
+            from math import erf
+            p = 1.0 - erf(abs(t_stat) / np.sqrt(2.0))
+        else:
+            se = 0.0
+            p = 1.0
+        return slope, intercept, r, p, se
+
+stats = CustomStats()
 from datetime import datetime
 
 warnings.filterwarnings('ignore')
@@ -246,7 +282,10 @@ def transfer_efficiency_analysis(df):
     if len(q_df) > 0:
         q_labels = sorted(q_df['Quarter'].unique())
         q_data = [q_df[q_df['Quarter'] == q]['TER'].values for q in q_labels]
-        bp = axes[1, 1].boxplot(q_data, patch_artist=True, labels=q_labels)
+        try:
+            bp = axes[1, 1].boxplot(q_data, patch_artist=True, tick_labels=q_labels)
+        except TypeError:
+            bp = axes[1, 1].boxplot(q_data, patch_artist=True, labels=q_labels)
         for patch, color in zip(bp['boxes'], COLORS * 10):
             patch.set_facecolor(color)
             patch.set_alpha(0.6)
@@ -595,7 +634,7 @@ def advanced_analytics(df):
                 'p_value': round(float(p), 6),
                 'direction': 'Increasing' if slope > 0 else 'Decreasing'
             }
-            print(f"  {col} Trend: slope={slope:.6f}, R²={r**2:.4f}, dir={results[f'{col}_trend']['direction']}")
+            print(f"  {col} Trend: slope={slope:.6f}, R^2={r**2:.4f}, dir={results[f'{col}_trend']['direction']}")
     
     # -- Variance Analysis --
     yearly_variance = df.groupby('Year').agg({

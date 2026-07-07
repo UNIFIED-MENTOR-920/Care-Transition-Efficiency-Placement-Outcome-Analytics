@@ -26,8 +26,12 @@ st.set_page_config(
     page_title="Care Transition Analytics",
     page_icon="🏥",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
+
+# ── Setup Theme Mode (Slide Toggle in Sidebar) ──
+is_light = st.sidebar.toggle("☀️ Light Mode", value=False, key="theme_toggle")
+st.session_state["app_theme"] = "Light" if is_light else "Dark"
 
 # ─────────────────────────────────────────────────────────────
 # PREMIUM CSS — glassmorphism, gradients, glowing effects
@@ -339,7 +343,6 @@ html, body, [class*="css"] {
 /* ── Hide Streamlit branding ── */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
-header { visibility: hidden; }
 
 /* ── Expander ── */
 .streamlit-expanderHeader {
@@ -347,10 +350,123 @@ header { visibility: hidden; }
     font-size: 0.95rem;
     color: var(--text-primary) !important;
 }
+/* ── Alert Styles ── */
+.alert-red {
+    background: rgba(255, 107, 107, 0.08) !important;
+    border: 1px solid rgba(255, 107, 107, 0.3) !important;
+    border-radius: 12px;
+}
+.alert-yellow {
+    background: rgba(255, 184, 77, 0.08) !important;
+    border: 1px solid rgba(255, 184, 77, 0.3) !important;
+    border-radius: 12px;
+}
 </style>
 """
 
 st.markdown(PREMIUM_CSS, unsafe_allow_html=True)
+
+LIGHT_CSS_OVERRIDE = """
+<style>
+:root {
+    --bg-primary: #F8F9FA;
+    --bg-secondary: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --accent: #5F56D6;
+    --accent-glow: rgba(95, 86, 214, 0.15);
+    --accent-secondary: #00B18E;
+    --accent-tertiary: #E85A5A;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --border-glass: rgba(0, 0, 0, 0.08);
+    --success: #00B18E;
+    --warning: #E28A00;
+    --danger: #E85A5A;
+    --info: #3B9E95;
+}
+.stApp {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+[data-testid="stSidebar"] {
+    background: var(--bg-secondary) !important;
+    border-right: 1px solid var(--border-glass) !important;
+}
+[data-testid="stSidebar"] .stMarkdown, [data-testid="stSidebar"] p, [data-testid="stSidebar"] label {
+    color: #1E293B !important;
+}
+.glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 247, 250, 0.8)) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+.glass-card:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 4px 20px var(--accent-glow) !important;
+}
+.glass-card div, .glass-card span, .glass-card p {
+    color: var(--text-primary) !important;
+}
+.kpi-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 247, 250, 0.85)) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+.kpi-card:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 6px 24px var(--accent-glow) !important;
+}
+.kpi-card .kpi-value {
+    background: linear-gradient(135deg, #1E293B, #5F56D6) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+.section-header {
+    background: linear-gradient(135deg, #1E293B 0%, #5F56D6 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+.hero-banner {
+    background: linear-gradient(135deg, rgba(95, 86, 214, 0.1), rgba(0, 177, 142, 0.05)) !important;
+    border: 1px solid rgba(95, 86, 214, 0.2) !important;
+}
+.hero-title {
+    background: linear-gradient(135deg, #1E293B 0%, #5F56D6 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+.hero-subtitle {
+    color: #64748B !important;
+}
+[data-testid="stMetric"] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 247, 250, 0.85)) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+[data-testid="stMetricLabel"] div {
+    color: var(--text-secondary) !important;
+}
+[data-testid="stMetricValue"] div {
+    color: var(--text-primary) !important;
+}
+.insight-box {
+    background: linear-gradient(135deg, rgba(95, 86, 214, 0.05), rgba(255, 255, 255, 0.9)) !important;
+    border-left: 3px solid var(--accent) !important;
+    color: var(--text-primary) !important;
+}
+.alert-red {
+    background: rgba(232, 90, 90, 0.08) !important;
+    border: 1px solid rgba(232, 90, 90, 0.3) !important;
+}
+.alert-yellow {
+    background: rgba(226, 138, 0, 0.08) !important;
+    border: 1px solid rgba(226, 138, 0, 0.3) !important;
+}
+</style>
+"""
+
+if is_light:
+    st.markdown(LIGHT_CSS_OVERRIDE, unsafe_allow_html=True)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -523,18 +639,190 @@ COLORS = ["#6C63FF", "#00D4AA", "#FF6B6B", "#FFB84D", "#4ECDC4", "#C084FC", "#F4
 
 def apply_chart_style(fig, height=420):
     """Apply consistent premium styling to plotly figures."""
+    is_light = st.session_state.get("app_theme", "Dark") == "Light"
+    font_color = "#1E293B" if is_light else "#FAFAFA"
+    grid_color = "rgba(0,0,0,0.08)" if is_light else "rgba(255,255,255,0.05)"
+    zero_color = "rgba(0,0,0,0.15)" if is_light else "rgba(255,255,255,0.08)"
+    hover_bg = "#FFFFFF" if is_light else "#1A1D29"
+    
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color="#FAFAFA", size=12),
-        xaxis=dict(gridcolor="rgba(255,255,255,0.05)", zerolinecolor="rgba(255,255,255,0.08)"),
-        yaxis=dict(gridcolor="rgba(255,255,255,0.05)", zerolinecolor="rgba(255,255,255,0.08)"),
+        font=dict(family="Inter, sans-serif", color=font_color, size=12),
+        xaxis=dict(gridcolor=grid_color, zerolinecolor=zero_color),
+        yaxis=dict(gridcolor=grid_color, zerolinecolor=zero_color),
         legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(size=11)),
         margin=dict(l=40, r=20, t=50, b=40),
-        hoverlabel=dict(bgcolor="#1A1D29", font_size=12, font_family="Inter"),
+        hoverlabel=dict(bgcolor=hover_bg, font_size=12, font_family="Inter"),
         height=height,
     )
     return fig
+
+
+class CustomDecomposeResult:
+    def __init__(self, observed, trend, seasonal, resid):
+        self.observed = observed
+        self.trend = trend
+        self.seasonal = seasonal
+        self.resid = resid
+
+
+def custom_seasonal_decompose(series, model="additive", period=30, **kwargs):
+    observed = series
+    trend = series.rolling(window=period, center=True).mean()
+    if period % 2 == 0:
+        trend = trend.rolling(window=2, center=True).mean()
+    
+    detrended = series - trend
+    
+    indices = np.arange(len(series))
+    modulo_indices = indices % period
+    
+    # Drop NaN values for seasonal calculation
+    non_nan = detrended.dropna()
+    if len(non_nan) > period:
+        non_nan_indices = np.arange(len(detrended))[~detrended.isna()]
+        modulo_non_nan = non_nan_indices % period
+        seasonal_avgs = non_nan.groupby(modulo_non_nan).mean()
+    else:
+        # Fallback if too many NaNs
+        seasonal_avgs = pd.Series(0.0, index=range(period))
+        
+    seasonal_avgs = seasonal_avgs - seasonal_avgs.mean()
+    
+    seasonal_values = np.tile(seasonal_avgs.values, (len(series) // period) + 1)[:len(series)]
+    seasonal = pd.Series(seasonal_values, index=series.index)
+    resid = detrended - seasonal
+    
+    return CustomDecomposeResult(observed, trend, seasonal, resid)
+
+
+@st.cache_data(ttl=600)
+def run_seasonal_decomposition(series_dropna, model="additive", period=30, use_statsmodels=True):
+    """Cached wrapper for seasonal decomposition."""
+    if use_statsmodels:
+        from statsmodels.tsa.seasonal import seasonal_decompose
+        result = seasonal_decompose(series_dropna, model=model, period=period)
+    else:
+        result = custom_seasonal_decompose(series_dropna, model=model, period=period)
+    return result.observed, result.trend, result.seasonal, result.resid
+
+
+def custom_damped_holt(series, horizon, alpha=0.3, beta=0.1, phi=0.9):
+    y = series.values
+    n = len(y)
+    if n < 2:
+        forecast_vals = np.full(horizon, y[-1] if n > 0 else 0.0)
+        residuals = np.zeros(n)
+        last_date = series.index[-1]
+        forecast_dates = pd.date_range(last_date + timedelta(days=1), periods=horizon)
+        return pd.Series(forecast_vals, index=forecast_dates), pd.Series(residuals, index=series.index)
+        
+    level = np.zeros(n)
+    trend = np.zeros(n)
+    level[0] = y[0] if not np.isnan(y[0]) else 0.0
+    trend[0] = (y[1] - y[0]) if (n > 1 and not np.isnan(y[0]) and not np.isnan(y[1])) else 0.0
+    
+    for t in range(1, n):
+        val = y[t]
+        if np.isnan(val):
+            val = level[t-1] + phi * trend[t-1]
+        level[t] = alpha * val + (1.0 - alpha) * (level[t-1] + phi * trend[t-1])
+        trend[t] = beta * (level[t] - level[t-1]) + (1.0 - beta) * phi * trend[t-1]
+        
+    forecast_vals = []
+    current_level = level[-1]
+    current_trend = trend[-1]
+    for h in range(1, horizon + 1):
+        discount = sum(phi**i for i in range(1, h + 1))
+        pred = current_level + discount * current_trend
+        forecast_vals.append(max(0.0, pred))
+        
+    fitted_vals = np.zeros(n)
+    fitted_vals[0] = y[0] if not np.isnan(y[0]) else 0.0
+    for t in range(1, n):
+        fitted_vals[t] = level[t-1] + phi * trend[t-1]
+        
+    residuals = pd.Series(y - fitted_vals, index=series.index)
+    last_date = series.index[-1]
+    forecast_dates = pd.date_range(last_date + timedelta(days=1), periods=horizon)
+    forecast_series = pd.Series(forecast_vals, index=forecast_dates)
+    
+    return forecast_series, residuals
+
+
+@st.cache_data(ttl=600)
+def generate_forecasts_cached(series, horizon, has_statsmodels, has_sklearn):
+    """Cached fitting and prediction of Exponential Smoothing, Linear Regression, and Rolling Mean."""
+    # ── Model 1: Exponential Smoothing ──
+    es_success = False
+    forecast_es_vals = []
+    upper_es_vals = []
+    lower_es_vals = []
+    
+    try:
+        series_daily = series.asfreq("D")
+        series_daily = series_daily.interpolate(method="linear")
+        if has_statsmodels:
+            from statsmodels.tsa.holtwinters import ExponentialSmoothing
+            model_es = ExponentialSmoothing(
+                series_daily, trend="add", seasonal=None, damped_trend=True
+            ).fit(optimized=True)
+            forecast_es = model_es.forecast(horizon)
+            residuals = model_es.resid.dropna()
+        else:
+            forecast_es, residuals = custom_damped_holt(series_daily, horizon)
+        
+        std_resid = residuals.std()
+        upper_es = forecast_es + 1.96 * std_resid
+        lower_es = forecast_es - 1.96 * std_resid
+        lower_es = lower_es.clip(lower=0)
+        
+        forecast_es_vals = forecast_es.values.tolist()
+        upper_es_vals = upper_es.values.tolist()
+        lower_es_vals = lower_es.values.tolist()
+        es_success = True
+    except Exception:
+        es_success = False
+
+    # ── Model 2: Linear Trend ──
+    y = series.values
+    if has_sklearn:
+        from sklearn.linear_model import LinearRegression
+        X = np.arange(len(series)).reshape(-1, 1)
+        lr = LinearRegression().fit(X, y)
+        X_future = np.arange(len(series), len(series) + horizon).reshape(-1, 1)
+        forecast_lr = lr.predict(X_future).tolist()
+        r2 = float(lr.score(X, y))
+    else:
+        idx = np.arange(len(series))
+        slope, intercept = np.polyfit(idx, y, 1)
+        forecast_lr = (intercept + slope * np.arange(len(series), len(series) + horizon)).tolist()
+        y_pred = intercept + slope * idx
+        ss_res = np.sum((y - y_pred) ** 2)
+        ss_tot = np.sum((y - np.mean(y)) ** 2)
+        r2 = float(1.0 - (ss_res / ss_tot) if ss_tot > 0 else 0.0)
+
+    # ── Model 3: Rolling Mean ──
+    rolling_mean = float(series.tail(30).mean())
+    forecast_rm = np.full(horizon, rolling_mean).tolist()
+    rm_std = float(series.tail(30).std())
+
+    # Generate dates list
+    forecast_dates = pd.date_range(series.index[-1] + timedelta(days=1), periods=horizon)
+    forecast_dates_str = [str(d.date()) for d in forecast_dates]
+
+    return (
+        es_success,
+        forecast_es_vals,
+        upper_es_vals,
+        lower_es_vals,
+        forecast_lr,
+        r2,
+        forecast_rm,
+        rm_std,
+        forecast_dates_str
+    )
 
 
 def make_kpi_html(label, value, delta=None, delta_pct=None, icon=""):
@@ -581,9 +869,15 @@ def health_badge(value, thresholds=(0.3, 0.7), labels=("Critical", "Warning", "H
             return f'<span class="badge badge-red">{labels[0]}</span>'
 
 
+@st.cache_data(ttl=600)
+def convert_df_to_csv(df_download):
+    """Cached DataFrame to CSV conversion."""
+    return df_download.to_csv(index=False)
+
+
 def download_csv_button(df_download, filename, key):
     """Create a download button for CSV data."""
-    csv = df_download.to_csv(index=False)
+    csv = convert_df_to_csv(df_download)
     st.download_button(
         label="📥 Download CSV",
         data=csv,
@@ -616,6 +910,12 @@ def generate_html_report(df_report, title="UAC Analytics Report"):
     return html
 
 
+@st.cache_data(ttl=600)
+def cached_html_report(df_report, title="UAC Analytics Report"):
+    """Cached HTML report generation."""
+    return generate_html_report(df_report, title)
+
+
 # ─────────────────────────────────────────────────────────────
 # LOAD DATA
 # ─────────────────────────────────────────────────────────────
@@ -637,7 +937,8 @@ with st.sidebar:
 
     st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
-    page = st.radio(
+    st.markdown("**📂 Navigation Menu**")
+    page = st.selectbox(
         "Navigation",
         [
             "🏠 Home Dashboard",
@@ -679,6 +980,13 @@ with st.sidebar:
 
     st.caption(f"📊 **{len(df):,}** records | {start_date} → {end_date}")
 
+    # Threshold Alert Customizer
+    st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
+    with st.expander("🚨 Alert Threshold Settings"):
+        t_ter = st.slider("Transfer Efficiency (TER)", 0.10, 0.90, 0.35, 0.05, help="Alert if current Transfer Efficiency falls below this value.")
+        t_bar = st.slider("Backlog Accumulation Rate", 10.0, 100.0, 30.0, 5.0, help="Alert if current Backlog Accumulation Rate exceeds this value.")
+        t_cu = st.slider("Capacity Utilization (CU)", 0.50, 0.95, 0.85, 0.05, help="Alert if current Capacity Utilization exceeds this value.")
+
     st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
     # Data source badge
@@ -692,7 +1000,7 @@ with st.sidebar:
     st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
     st.markdown("**📥 Export Options**")
     download_csv_button(df, "uac_filtered_data.csv", "sidebar_csv")
-    report_html = generate_html_report(df)
+    report_html = cached_html_report(df)
     st.download_button("📄 Download HTML Report", report_html, "uac_report.html", "text/html", key="sidebar_html")
 
 
@@ -816,10 +1124,95 @@ if page == "🏠 Home Dashboard":
         """, unsafe_allow_html=True)
 
         # Health indicators
-        st.markdown("**Health Indicators**")
-        st.markdown(f"Transfer Efficiency {health_badge(ter_current, (0.3, 0.7))}", unsafe_allow_html=True)
-        st.markdown(f"Discharge Effectiveness {health_badge(dei_current, (0.01, 0.03))}", unsafe_allow_html=True)
-        st.markdown(f"Backlog Rate {health_badge(bar_current, (10, 40), reverse=True)}", unsafe_allow_html=True)
+        st.markdown("**Threshold Indicators**")
+        st.markdown(f"Transfer Efficiency {health_badge(ter_current, (t_ter, t_ter + 0.15))}", unsafe_allow_html=True)
+        st.markdown(f"Backlog Rate {health_badge(bar_current, (t_bar - 10, t_bar), reverse=True)}", unsafe_allow_html=True)
+        st.markdown(f"Capacity Utilization {health_badge(df_recent['Capacity_Utilization'].mean() if len(df_recent) else 0.0, (t_cu - 0.10, t_cu), reverse=True)}", unsafe_allow_html=True)
+
+    # ── Operational Alert Center ──
+    alerts = []
+    current_ter = df_recent["Transfer_Efficiency_Ratio"].mean() if len(df_recent) else 0.0
+    current_bar = df_recent["Backlog_Accumulation_Rate"].mean() if len(df_recent) else 0.0
+    current_cu = df_recent["Capacity_Utilization"].mean() if len(df_recent) else 0.0
+    
+    if current_ter < t_ter:
+        alerts.append({
+            "type": "danger",
+            "title": "Low Transfer Efficiency Alert",
+            "msg": f"Transfer Efficiency ({current_ter:.1%}) is below threshold ({t_ter:.1%}). Children are bottlenecked in CBP custody.",
+            "icon": "🚨"
+        })
+    elif current_ter < t_ter + 0.15:
+        alerts.append({
+            "type": "warning",
+            "title": "Transfer Efficiency Warning",
+            "msg": f"Transfer Efficiency ({current_ter:.1%}) is near threshold ({t_ter:.1%}). Monitoring recommended.",
+            "icon": "⚠️"
+        })
+        
+    if current_bar > t_bar:
+        alerts.append({
+            "type": "danger",
+            "title": "High Backlog Accumulation Alert",
+            "msg": f"Backlog Rate ({current_bar:.1f}/day) exceeds threshold ({t_bar:.1f}/day). Incoming flow exceeds outflow.",
+            "icon": "🚨"
+        })
+    elif current_bar > t_bar - 10:
+        alerts.append({
+            "type": "warning",
+            "title": "Backlog Accumulation Warning",
+            "msg": f"Backlog Rate ({current_bar:.1f}/day) is elevated near threshold ({t_bar:.1f}/day).",
+            "icon": "⚠️"
+        })
+        
+    if current_cu > t_cu:
+        alerts.append({
+            "type": "danger",
+            "title": "Critical Capacity Utilization Alert",
+            "msg": f"HHS Capacity Utilization ({current_cu:.1%}) exceeds threshold ({t_cu:.1%}). Urgent placement capacity expansion needed.",
+            "icon": "🚨"
+        })
+    elif current_cu > t_cu - 0.10:
+        alerts.append({
+            "type": "warning",
+            "title": "High Capacity Utilization Warning",
+            "msg": f"HHS Capacity Utilization ({current_cu:.1%}) is near threshold ({t_cu:.1%}).",
+            "icon": "⚠️"
+        })
+
+    st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">🚨 Operational Alert Center (Custom Thresholds)</div>', unsafe_allow_html=True)
+    if alerts:
+        col_alert_left, col_alert_right = st.columns(2)
+        for idx, a in enumerate(alerts):
+            alert_class = "alert-red" if a["type"] == "danger" else "alert-yellow"
+            target_col = col_alert_left if idx % 2 == 0 else col_alert_right
+            with target_col:
+                st.markdown(f"""
+                <div class="glass-card {alert_class}" style="margin-bottom: 0.8rem; border-left: 5px solid {'#FF6B6B' if a['type'] == 'danger' else '#FFB84D'}; padding: 1rem 1.25rem;">
+                    <div style="font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:0.5rem; color:{'#FF6B6B' if a['type'] == 'danger' else '#FFB84D'};">
+                        <span>{a['icon']}</span>
+                        <span>{a['title'].upper()}</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:#FAFAFA; margin-top:0.4rem; line-height:1.4;">
+                        {a['msg']}
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+    else:
+        st.markdown("""
+        <div class="glass-card" style="border-left: 5px solid #00D4AA; background: rgba(0, 212, 170, 0.05); padding: 1rem 1.25rem;">
+            <div style="font-weight:700; font-size:0.95rem; display:flex; align-items:center; gap:0.5rem; color:#00D4AA;">
+                <span>✅</span>
+                <span>SYSTEM STATUS: OPTIMAL</span>
+            </div>
+            <div style="font-size:0.85rem; color:#FAFAFA; margin-top:0.4rem;">
+                All metrics are operating within normal limits. Transfer efficiency, backlog accumulation, and capacity utilization satisfy defined thresholds.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
     # ── HHS Care Population ──
     st.markdown('<div class="section-header">HHS Care Population Over Time</div>', unsafe_allow_html=True)
@@ -868,22 +1261,52 @@ elif page == "📊 KPI Analytics":
     tab1, tab2, tab3 = st.tabs(["📈 Trend Lines", "📊 Monthly Aggregation", "🏆 Rankings"])
 
     with tab1:
-        kpi_selected = st.selectbox("Select KPI to visualize", list(kpi_list.keys()),
-                                     format_func=lambda x: kpi_list[x][0])
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=df["Date"], y=df[kpi_selected], name="Daily",
-                                 line=dict(color="#6C63FF", width=1.5), opacity=0.6))
-        # 7-day rolling
-        rolling7 = df[kpi_selected].rolling(7, min_periods=1).mean()
-        fig.add_trace(go.Scatter(x=df["Date"], y=rolling7, name="7-Day MA",
-                                 line=dict(color="#00D4AA", width=2.5)))
-        rolling30 = df[kpi_selected].rolling(30, min_periods=1).mean()
-        fig.add_trace(go.Scatter(x=df["Date"], y=rolling30, name="30-Day MA",
-                                 line=dict(color="#FF6B6B", width=2.5, dash="dash")))
-        fig.update_layout(title=f"{kpi_list[kpi_selected][0]} — Daily Trend with Moving Averages",
-                          xaxis_title="Date", yaxis_title="Value", hovermode="x unified")
-        apply_chart_style(fig, 450)
-        st.plotly_chart(fig, use_container_width=True)
+        view_mode = st.radio("Visualization Mode", ["🔍 Single KPI Detail", "🎛️ Multi-Ratio Comparison (Overlay Selectors)"], horizontal=True, label_visibility="collapsed", key="kpi_view_mode")
+        
+        if view_mode == "🔍 Single KPI Detail":
+            kpi_selected = st.selectbox("Select KPI to visualize", list(kpi_list.keys()),
+                                         format_func=lambda x: kpi_list[x][0])
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=df["Date"], y=df[kpi_selected], name="Daily",
+                                     line=dict(color="#6C63FF", width=1.5), opacity=0.6))
+            # 7-day rolling
+            rolling7 = df[kpi_selected].rolling(7, min_periods=1).mean()
+            fig.add_trace(go.Scatter(x=df["Date"], y=rolling7, name="7-Day MA",
+                                     line=dict(color="#00D4AA", width=2.5)))
+            rolling30 = df[kpi_selected].rolling(30, min_periods=1).mean()
+            fig.add_trace(go.Scatter(x=df["Date"], y=rolling30, name="30-Day MA",
+                                     line=dict(color="#FF6B6B", width=2.5, dash="dash")))
+            fig.update_layout(title=f"{kpi_list[kpi_selected][0]} — Daily Trend with Moving Averages",
+                              xaxis_title="Date", yaxis_title="Value", hovermode="x unified")
+            apply_chart_style(fig, 450)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            ratio_kpis = {
+                "Transfer_Efficiency_Ratio": ("Transfer Efficiency Ratio", "#6C63FF"),
+                "Discharge_Effectiveness_Index": ("Discharge Effectiveness Index", "#00D4AA"),
+                "Pipeline_Throughput": ("Pipeline Throughput", "#FFB84D"),
+                "Capacity_Utilization": ("Capacity Utilization", "#C084FC")
+            }
+            selected_ratios = st.multiselect(
+                "Toggle Ratios to Overlay",
+                list(ratio_kpis.keys()),
+                default=list(ratio_kpis.keys())[:2],
+                format_func=lambda x: ratio_kpis[x][0]
+            )
+            
+            fig = go.Figure()
+            for k in selected_ratios:
+                label, color = ratio_kpis[k]
+                ma = df[k].rolling(14, min_periods=1).mean()
+                fig.add_trace(go.Scatter(
+                    x=df["Date"], y=ma, name=f"{label} (14d MA)",
+                    line=dict(color=color, width=2.5)
+                ))
+            fig.update_layout(title="Ratio-based Metrics Comparison (14-Day MA Overlay)",
+                              xaxis_title="Date", yaxis_title="Ratio Value",
+                              hovermode="x unified")
+            apply_chart_style(fig, 450)
+            st.plotly_chart(fig, use_container_width=True)
 
         # Sparklines row
         st.markdown("**KPI Sparklines (30-Day MA)**")
@@ -1460,11 +1883,27 @@ elif page == "📅 Trend Analysis":
                                                   "Transferred_Out_CBP"], key="decomp_metric")
 
         try:
-            from statsmodels.tsa.seasonal import seasonal_decompose
+            try:
+                from statsmodels.tsa.seasonal import seasonal_decompose
+                use_statsmodels = True
+            except ImportError:
+                use_statsmodels = False
+
             series = df.set_index("Date")[decomp_metric].asfreq("D")
             series = series.interpolate(method="linear")
             if len(series.dropna()) >= 60:
-                result = seasonal_decompose(series.dropna(), model="additive", period=30)
+                obs, trd, sea, res = run_seasonal_decomposition(
+                    series.dropna(), model="additive", period=30, use_statsmodels=use_statsmodels
+                )
+                
+                class DecompResult:
+                    def __init__(self, observed, trend, seasonal, resid):
+                        self.observed = observed
+                        self.trend = trend
+                        self.seasonal = seasonal
+                        self.resid = resid
+                
+                result = DecompResult(obs, trd, sea, res)
 
                 fig_dec = make_subplots(rows=4, cols=1, shared_xaxes=True,
                                         subplot_titles=["Observed", "Trend", "Seasonal", "Residual"],
@@ -1546,44 +1985,43 @@ elif page == "🔮 Forecasting":
     st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
     try:
-        from statsmodels.tsa.holtwinters import ExponentialSmoothing
-        from sklearn.linear_model import LinearRegression
+        try:
+            from statsmodels.tsa.holtwinters import ExponentialSmoothing
+            has_statsmodels = True
+        except ImportError:
+            has_statsmodels = False
+
+        try:
+            from sklearn.linear_model import LinearRegression
+            has_sklearn = True
+        except ImportError:
+            has_sklearn = False
 
         series = df.set_index("Date")[forecast_metric].dropna()
 
         if len(series) < 30:
             st.warning("Not enough data for forecasting.")
         else:
-            # ── Model 1: Exponential Smoothing ──
-            try:
-                series_daily = series.asfreq("D")
-                series_daily = series_daily.interpolate(method="linear")
-                model_es = ExponentialSmoothing(
-                    series_daily, trend="add", seasonal=None, damped_trend=True
-                ).fit(optimized=True)
-                forecast_es = model_es.forecast(horizon)
-                residuals = model_es.resid.dropna()
-                std_resid = residuals.std()
-                upper_es = forecast_es + 1.96 * std_resid
-                lower_es = forecast_es - 1.96 * std_resid
-                lower_es = lower_es.clip(lower=0)
-                es_success = True
-            except Exception:
-                es_success = False
+            (
+                es_success,
+                forecast_es_vals,
+                upper_es_vals,
+                lower_es_vals,
+                forecast_lr_vals,
+                r2,
+                forecast_rm_vals,
+                rm_std,
+                forecast_dates_str
+            ) = generate_forecasts_cached(series, horizon, has_statsmodels, has_sklearn)
 
-            # ── Model 2: Linear Trend ──
-            X = np.arange(len(series)).reshape(-1, 1)
-            y = series.values
-            lr = LinearRegression().fit(X, y)
-            X_future = np.arange(len(series), len(series) + horizon).reshape(-1, 1)
-            forecast_lr = lr.predict(X_future)
-            forecast_dates = pd.date_range(series.index[-1] + timedelta(days=1), periods=horizon)
-            r2 = lr.score(X, y)
+            forecast_dates = pd.to_datetime(forecast_dates_str)
+            forecast_lr = np.array(forecast_lr_vals)
+            forecast_rm = np.array(forecast_rm_vals)
 
-            # ── Model 3: Rolling Mean ──
-            rolling_mean = series.tail(30).mean()
-            forecast_rm = np.full(horizon, rolling_mean)
-            rm_std = series.tail(30).std()
+            if es_success:
+                forecast_es = pd.Series(forecast_es_vals, index=forecast_dates)
+                upper_es = pd.Series(upper_es_vals, index=forecast_dates)
+                lower_es = pd.Series(lower_es_vals, index=forecast_dates)
 
             # ── Chart ──
             fig = go.Figure()
@@ -1821,6 +2259,6 @@ st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 st.markdown("""
 <div style="text-align:center; padding:1rem 0; font-size:0.75rem; color:#555;">
     Care Transition Analytics Dashboard · HHS UAC Program ·
-    Built with Streamlit & Plotly · Data: {start} to {end} · {n:,} records
+    Built with Streamlit & Plotly · Created by shaikfawaz920 · Data: {start} to {end} · {n:,} records
 </div>
 """.format(start=start_date, end=end_date, n=len(df)), unsafe_allow_html=True)

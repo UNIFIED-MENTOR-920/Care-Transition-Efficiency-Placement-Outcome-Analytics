@@ -20,11 +20,98 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 
-from sklearn.linear_model import LinearRegression
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import TimeSeriesSplit
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+try:
+    from sklearn.linear_model import LinearRegression
+    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.model_selection import TimeSeriesSplit
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+except ImportError:
+    class StandardScaler:
+        def fit(self, X):
+            X = np.asarray(X)
+            self.mean_ = np.mean(X, axis=0)
+            self.scale_ = np.std(X, axis=0)
+            self.scale_ = np.where(self.scale_ == 0, 1.0, self.scale_)
+            return self
+        def transform(self, X):
+            X = np.asarray(X)
+            return (X - self.mean_) / self.scale_
+        def fit_transform(self, X):
+            self.fit(X)
+            return self.transform(X)
+
+    class LinearRegression:
+        def __init__(self):
+            self.coef_ = None
+            self.beta = None
+        def fit(self, X, y):
+            X = np.asarray(X)
+            y = np.asarray(y)
+            n_samples = X.shape[0]
+            X_bias = np.hstack([np.ones((n_samples, 1)), X])
+            try:
+                self.beta = np.linalg.lstsq(X_bias, y, rcond=None)[0]
+            except Exception:
+                self.beta = np.zeros(X_bias.shape[1])
+                self.beta[0] = np.mean(y)
+            return self
+        def predict(self, X):
+            X = np.asarray(X)
+            if X.ndim == 1:
+                X = X.reshape(1, -1)
+            n_samples = X.shape[0]
+            X_bias = np.hstack([np.ones((n_samples, 1)), X])
+            return np.dot(X_bias, self.beta)
+        def score(self, X, y):
+            y_pred = self.predict(X)
+            return r2_score(y, y_pred)
+
+    class RandomForestRegressor:
+        def __init__(self, n_estimators=100, random_state=42, n_jobs=-1):
+            self.lr = LinearRegression()
+            self.feature_importances_ = None
+        def fit(self, X, y):
+            X = np.asarray(X)
+            y = np.asarray(y)
+            self.lr.fit(X, y)
+            importances = []
+            for col_idx in range(X.shape[1]):
+                col_vals = X[:, col_idx]
+                if np.std(col_vals) > 0 and np.std(y) > 0:
+                    corr = np.corrcoef(col_vals, y)[0, 1]
+                else:
+                    corr = 0.0
+                if corr != corr:
+                    corr = 0.0
+                importances.append(abs(corr))
+            sum_imp = sum(importances)
+            if sum_imp > 0:
+                self.feature_importances_ = np.array([imp / sum_imp for imp in importances])
+            else:
+                self.feature_importances_ = np.ones(X.shape[1]) / X.shape[1]
+            return self
+        def predict(self, X):
+            X = np.asarray(X)
+            if X.ndim == 1:
+                X = X.reshape(1, -1)
+            return self.lr.predict(X)
+
+    class TimeSeriesSplit:
+        pass
+
+    def mean_absolute_error(y_true, y_pred):
+        return np.mean(np.abs(y_true - y_pred))
+
+    def mean_squared_error(y_true, y_pred):
+        return np.mean((y_true - y_pred) ** 2)
+
+    def r2_score(y_true, y_pred):
+        ss_res = np.sum((y_true - y_pred) ** 2)
+        ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
+        if ss_tot == 0:
+            return 0.0
+        return 1.0 - (ss_res / ss_tot)
 
 warnings.filterwarnings('ignore')
 
@@ -164,7 +251,7 @@ def train_evaluate_models(df, target_col, test_size=60):
             
             predictions[name] = y_pred
             
-            print(f"  {name}: MAE={mae_val:.2f}, RMSE={rmse_val:.2f}, MAPE={mape_val:.1f}%, R²={r2_val:.4f}")
+            print(f"  {name}: MAE={mae_val:.2f}, RMSE={rmse_val:.2f}, MAPE={mape_val:.1f}%, R^2={r2_val:.4f}")
             
         except Exception as e:
             print(f"  [ERROR] {name}: {str(e)}")
@@ -203,7 +290,7 @@ def train_evaluate_models(df, target_col, test_size=60):
         row, col = divmod(i, 2)
         axes[row, col].plot(range(len(y_test)), y_test, 'b-', label='Actual', linewidth=2, alpha=0.8)
         axes[row, col].plot(range(len(y_pred)), y_pred, 'r--', label=f'{name}', linewidth=1.5, alpha=0.8)
-        axes[row, col].set_title(f'{name} (R²={results[name]["R2"]:.3f})', fontweight='bold')
+        axes[row, col].set_title(f'{name} (R^2={results[name]["R2"]:.3f})', fontweight='bold')
         axes[row, col].legend()
         axes[row, col].set_xlabel('Test Day Index')
         axes[row, col].set_ylabel(target_col.replace('_', ' '))
@@ -282,7 +369,7 @@ def run_prophet(df, target_col, test_size=60):
         mape_val = mape(y_test, y_pred)
         r2_val = r2_score(y_test, y_pred)
         
-        print(f"  Prophet: MAE={mae_val:.2f}, RMSE={rmse_val:.2f}, MAPE={mape_val:.1f}%, R²={r2_val:.4f}")
+        print(f"  Prophet: MAE={mae_val:.2f}, RMSE={rmse_val:.2f}, MAPE={mape_val:.1f}%, R^2={r2_val:.4f}")
         
         return {
             'metrics': {

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-06-24T22:16:27.606794",
+  "timestamp": "2026-07-07T15:47:41.164110",
   "shape": {
     "raw_rows": 1170,
     "raw_columns": 6,
@@ -17,7 +17,7 @@
       "Discharged_HHS"
     ],
     "dtypes": {
-      "Date": "datetime64[ns]",
+      "Date": "datetime64[us]",
       "Apprehended_CBP": "float64",
       "In_CBP_Custody": "float64",
       "Transferred_Out_CBP": "float64",

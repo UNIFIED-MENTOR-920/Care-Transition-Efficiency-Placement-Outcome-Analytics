@@ -33,46 +33,46 @@ def main():
     # If no specific flag, run everything
     run_all = not (args.profiling or args.analysis or args.forecast)
     
-    print("╔" + "═" * 78 + "╗")
-    print("║" + " CARE TRANSITION EFFICIENCY & PLACEMENT OUTCOME ANALYTICS".center(78) + "║")
-    print("║" + " Complete Data Science Pipeline".center(78) + "║")
-    print("╚" + "═" * 78 + "╝")
+    print("+" + "-" * 78 + "+")
+    print("|" + " CARE TRANSITION EFFICIENCY & PLACEMENT OUTCOME ANALYTICS".center(78) + "|")
+    print("|" + " Complete Data Science Pipeline".center(78) + "|")
+    print("+" + "-" * 78 + "+")
     
     start_time = time.time()
     
     # Phase 0: Data Profiling
     if run_all or args.profiling:
-        print("\n" + "▶ PHASE 0: DATA PROFILING")
+        print("\n" + "> PHASE 0: DATA PROFILING")
         from data_profiling import run_profiling
         df_clean, profiling_results = run_profiling()
-        print(f"✓ Profiling complete. Quality Grade: {profiling_results['quality_score']['grade']}")
+        print(f"[OK] Profiling complete. Quality Grade: {profiling_results['quality_score']['grade']}")
     
     # Phase 1-11: Analysis
     if run_all or args.analysis:
-        print("\n" + "▶ PHASE 1-11: ANALYSIS & KPI COMPUTATION")
+        print("\n" + "> PHASE 1-11: ANALYSIS & KPI COMPUTATION")
         from analysis import run_analysis
         df_fe, analysis_results = run_analysis()
-        print(f"✓ Analysis complete. Features: {df_fe.shape[1]}")
+        print(f"[OK] Analysis complete. Features: {df_fe.shape[1]}")
     
     # ML & Forecasting
     if run_all or args.forecast:
-        print("\n" + "▶ ML & FORECASTING")
+        print("\n" + "> ML & FORECASTING")
         from forecasting import run_forecasting
         forecast_results = run_forecasting()
-        print(f"✓ Forecasting complete.")
+        print(f"[OK] Forecasting complete.")
     
     elapsed = round(time.time() - start_time, 1)
     
-    print("\n" + "╔" + "═" * 78 + "╗")
-    print("║" + f" PIPELINE COMPLETE  (Elapsed: {elapsed}s)".center(78) + "║")
-    print("╚" + "═" * 78 + "╝")
+    print("\n" + "+" + "-" * 78 + "+")
+    print("|" + f" PIPELINE COMPLETE  (Elapsed: {elapsed}s)".center(78) + "|")
+    print("+" + "-" * 78 + "+")
     
     print("\nOutputs saved to:")
-    print("  📁 outputs/profiling/     - Data quality reports & visualizations")
-    print("  📁 outputs/analysis/      - KPI analysis & trend charts")
-    print("  📁 outputs/forecasting/   - ML models & forecast charts")
-    print("  📁 data/cleaned/          - Cleaned dataset")
-    print("  📁 data/engineered/       - Feature-engineered dataset")
+    print("  [DIR] outputs/profiling/     - Data quality reports & visualizations")
+    print("  [DIR] outputs/analysis/      - KPI analysis & trend charts")
+    print("  [DIR] outputs/forecasting/   - ML models & forecast charts")
+    print("  [DIR] data/cleaned/          - Cleaned dataset")
+    print("  [DIR] data/engineered/       - Feature-engineered dataset")
     
     print("\nTo launch the dashboard:")
     print("  streamlit run streamlit_app/app.py")

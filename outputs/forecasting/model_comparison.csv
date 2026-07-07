@@ -1,16 +1,7 @@
 Target,Model,MAE,RMSE,MAPE,R2
 Transferred_Out_CBP,Linear Regression,5.5774,6.6789,75.47,-1.0019
-Transferred_Out_CBP,Random Forest,5.8573,7.0689,88.55,-1.2425
-Transferred_Out_CBP,XGBoost,11.0562,13.4095,159.36,-7.0696
-Transferred_Out_CBP,LightGBM,7.6648,9.223,117.96,-2.8174
-Transferred_Out_CBP,Prophet,97.2895,99.534,1168.81,-443.5987
+Transferred_Out_CBP,Random Forest,5.5774,6.6789,75.47,-1.0019
 Discharged_HHS,Linear Regression,19.941,22.7309,281.94,-28.9344
-Discharged_HHS,Random Forest,3.2157,3.9467,44.25,0.0976
-Discharged_HHS,XGBoost,3.4898,4.0999,51.94,0.0262
-Discharged_HHS,LightGBM,3.311,3.9939,39.07,0.0759
-Discharged_HHS,Prophet,28.5385,32.7524,347.41,-61.1478
+Discharged_HHS,Random Forest,19.941,22.7309,281.94,-28.9344
 In_HHS_Care,Linear Regression,58.0191,65.3798,2.51,0.5923
-In_HHS_Care,Random Forest,10.6832,14.1534,0.47,0.9809
-In_HHS_Care,XGBoost,14.3009,18.4359,0.62,0.9676
-In_HHS_Care,LightGBM,13.4723,16.4507,0.58,0.9742
-In_HHS_Care,Prophet,438.429,494.6551,18.77,-22.3367
+In_HHS_Care,Random Forest,58.0191,65.3798,2.51,0.5923

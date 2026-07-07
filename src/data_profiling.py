@@ -26,7 +26,6 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import seaborn as sns
 from datetime import datetime
-from scipy import stats
 
 warnings.filterwarnings('ignore')
 
@@ -395,8 +394,15 @@ def plot_kde(df, numeric_cols):
         data = df[col].dropna()
         axes[i].hist(data, bins=40, density=True, color=COLORS[i % len(COLORS)], 
                      alpha=0.4, edgecolor='white')
-        data.plot.kde(ax=axes[i], color=COLORS[i % len(COLORS)], linewidth=2)
-        axes[i].set_title(f'{col.replace("_", " ")} - KDE', fontsize=11, fontweight='bold')
+        # Compute and plot a normal distribution curve using pure NumPy
+        mu, std = data.mean(), data.std()
+        if std > 0:
+            xmin, xmax = data.min(), data.max()
+            x_vals = np.linspace(xmin, xmax, 200)
+            p_vals = (1.0 / (std * np.sqrt(2.0 * np.pi))) * np.exp(-((x_vals - mu) ** 2) / (2.0 * std ** 2))
+            axes[i].plot(x_vals, p_vals, color=COLORS[i % len(COLORS)], linewidth=2, label='Normal PDF')
+            axes[i].legend()
+        axes[i].set_title(f'{col.replace("_", " ")} - Distribution', fontsize=11, fontweight='bold')
         axes[i].set_xlabel('Value')
         axes[i].set_ylabel('Density')
     
