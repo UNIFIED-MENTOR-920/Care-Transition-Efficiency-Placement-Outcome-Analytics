@@ -459,6 +459,6 @@ This project is licensed under the MIT License.
 
 ## 👤 Author
 
-**Data Science Team**
-
+**shaikfawaz920**
+ 
 Built with ❤️ using Python, Streamlit, and Machine Learning.
