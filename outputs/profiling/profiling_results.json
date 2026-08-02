@@ -1,0 +1,274 @@
+{
+  "timestamp": "2026-07-07T15:47:41.164110",
+  "shape": {
+    "raw_rows": 1170,
+    "raw_columns": 6,
+    "clean_rows": 720,
+    "clean_columns": 6,
+    "rows_removed": 450,
+    "memory_usage_bytes": "34692",
+    "memory_usage_kb": 33.88,
+    "column_names": [
+      "Date",
+      "Apprehended_CBP",
+      "In_CBP_Custody",
+      "Transferred_Out_CBP",
+      "In_HHS_Care",
+      "Discharged_HHS"
+    ],
+    "dtypes": {
+      "Date": "datetime64[us]",
+      "Apprehended_CBP": "float64",
+      "In_CBP_Custody": "float64",
+      "Transferred_Out_CBP": "float64",
+      "In_HHS_Care": "int64",
+      "Discharged_HHS": "float64"
+    }
+  },
+  "completeness": 100.0,
+  "duplicates": {
+    "full_duplicates": 0,
+    "duplicate_dates": 0
+  },
+  "outliers": {
+    "Apprehended_CBP": {
+      "Q1": 12.0,
+      "Q3": 147.25,
+      "IQR": 135.25,
+      "Lower_Bound": -190.88,
+      "Upper_Bound": 350.12,
+      "Outlier_Count": 0,
+      "Outlier_Percentage": 0.0
+    },
+    "In_CBP_Custody": {
+      "Q1": 36.0,
+      "Q3": 263.25,
+      "IQR": 227.25,
+      "Lower_Bound": -304.88,
+      "Upper_Bound": 604.12,
+      "Outlier_Count": 0,
+      "Outlier_Percentage": 0.0
+    },
+    "Transferred_Out_CBP": {
+      "Q1": 14.0,
+      "Q3": 199.25,
+      "IQR": 185.25,
+      "Lower_Bound": -263.88,
+      "Upper_Bound": 477.12,
+      "Outlier_Count": 0,
+      "Outlier_Percentage": 0.0
+    },
+    "In_HHS_Care": {
+      "Q1": 2467.75,
+      "Q3": 8010.25,
+      "IQR": 5542.5,
+      "Lower_Bound": -5846.0,
+      "Upper_Bound": 16324.0,
+      "Outlier_Count": 0,
+      "Outlier_Percentage": 0.0
+    },
+    "Discharged_HHS": {
+      "Q1": 19.75,
+      "Q3": 267.0,
+      "IQR": 247.25,
+      "Lower_Bound": -351.12,
+      "Upper_Bound": 637.88,
+      "Outlier_Count": 0,
+      "Outlier_Percentage": 0.0
+    }
+  },
+  "date_coverage": {
+    "start_date": "2023-01-12",
+    "end_date": "2025-12-21",
+    "total_days_range": 1074,
+    "total_records": 720,
+    "expected_daily_records": 1075,
+    "missing_dates_count": 355,
+    "coverage_pct": 66.98,
+    "max_gap_days": 10.0,
+    "avg_gap_days": 1.49,
+    "years_covered": [
+      2023,
+      2024,
+      2025
+    ],
+    "months_covered": 36
+  },
+  "invalid_values": {
+    "Apprehended_CBP": {
+      "negative_values": 0,
+      "zero_values": 2,
+      "valid_positive": 718,
+      "total_non_null": 720
+    },
+    "In_CBP_Custody": {
+      "negative_values": 0,
+      "zero_values": 0,
+      "valid_positive": 720,
+      "total_non_null": 720
+    },
+    "Transferred_Out_CBP": {
+      "negative_values": 0,
+      "zero_values": 3,
+      "valid_positive": 717,
+      "total_non_null": 720
+    },
+    "In_HHS_Care": {
+      "negative_values": 0,
+      "zero_values": 0,
+      "valid_positive": 720,
+      "total_non_null": 720
+    },
+    "Discharged_HHS": {
+      "negative_values": 0,
+      "zero_values": 1,
+      "valid_positive": 719,
+      "total_non_null": 720
+    }
+  },
+  "quality_score": {
+    "completeness_score": 25,
+    "duplicate_score": 25,
+    "outlier_score": 25.0,
+    "coverage_score": 16.7,
+    "total_score": 91.7,
+    "grade": "A"
+  },
+  "descriptive_stats": {
+    "count": {
+      "Apprehended_CBP": 720.0,
+      "In_CBP_Custody": 720.0,
+      "Transferred_Out_CBP": 720.0,
+      "In_HHS_Care": 720.0,
+      "Discharged_HHS": 720.0
+    },
+    "mean": {
+      "Apprehended_CBP": 93.52361111111111,
+      "In_CBP_Custody": 171.49444444444444,
+      "Transferred_Out_CBP": 128.66805555555555,
+      "In_HHS_Care": 6061.275,
+      "Discharged_HHS": 173.40694444444443
+    },
+    "std": {
+      "Apprehended_CBP": 72.64662501468185,
+      "In_CBP_Custody": 126.3549649188163,
+      "Transferred_Out_CBP": 97.3220116076661,
+      "In_HHS_Care": 2833.0701088001533,
+      "Discharged_HHS": 125.70284055728163
+    },
+    "min": {
+      "Apprehended_CBP": 0.0,
+      "In_CBP_Custody": 7.0,
+      "Transferred_Out_CBP": 0.0,
+      "In_HHS_Care": 1972.0,
+      "Discharged_HHS": 0.0
+    },
+    "25%": {
+      "Apprehended_CBP": 12.0,
+      "In_CBP_Custody": 36.0,
+      "Transferred_Out_CBP": 14.0,
+      "In_HHS_Care": 2467.75,
+      "Discharged_HHS": 19.75
+    },
+    "50%": {
+      "Apprehended_CBP": 99.0,
+      "In_CBP_Custody": 193.0,
+      "Transferred_Out_CBP": 157.0,
+      "In_HHS_Care": 6406.5,
+      "Discharged_HHS": 181.0
+    },
+    "75%": {
+      "Apprehended_CBP": 147.25,
+      "In_CBP_Custody": 263.25,
+      "Transferred_Out_CBP": 199.25,
+      "In_HHS_Care": 8010.25,
+      "Discharged_HHS": 267.0
+    },
+    "max": {
+      "Apprehended_CBP": 333.0,
+      "In_CBP_Custody": 531.0,
+      "Transferred_Out_CBP": 440.0,
+      "In_HHS_Care": 11516.0,
+      "Discharged_HHS": 505.0
+    },
+    "median": {
+      "Apprehended_CBP": 99.0,
+      "In_CBP_Custody": 193.0,
+      "Transferred_Out_CBP": 157.0,
+      "In_HHS_Care": 6406.5,
+      "Discharged_HHS": 181.0
+    },
+    "skewness": {
+      "Apprehended_CBP": 0.3107394051997278,
+      "In_CBP_Custody": 0.32515832617705814,
+      "Transferred_Out_CBP": 0.1334189992332296,
+      "In_HHS_Care": -0.11531716488329756,
+      "Discharged_HHS": 0.1444591181244132
+    },
+    "kurtosis": {
+      "Apprehended_CBP": -0.8263154631990091,
+      "In_CBP_Custody": -0.8193110574838038,
+      "Transferred_Out_CBP": -0.9653140385760506,
+      "In_HHS_Care": -1.1387273157944786,
+      "Discharged_HHS": -0.9022629655342049
+    },
+    "variance": {
+      "Apprehended_CBP": 5277.532126023798,
+      "In_CBP_Custody": 15965.577159635297,
+      "Transferred_Out_CBP": 9471.573943362695,
+      "In_HHS_Care": 8026286.241376911,
+      "Discharged_HHS": 15801.20412416937
+    },
+    "range": {
+      "Apprehended_CBP": 333.0,
+      "In_CBP_Custody": 524.0,
+      "Transferred_Out_CBP": 440.0,
+      "In_HHS_Care": 9544.0,
+      "Discharged_HHS": 505.0
+    },
+    "cv": {
+      "Apprehended_CBP": 77.68,
+      "In_CBP_Custody": 73.68,
+      "Transferred_Out_CBP": 75.64,
+      "In_HHS_Care": 46.74,
+      "Discharged_HHS": 72.49
+    }
+  },
+  "correlation_matrix": {
+    "Apprehended_CBP": {
+      "Apprehended_CBP": 1.0,
+      "In_CBP_Custody": 0.9506036241568304,
+      "Transferred_Out_CBP": 0.8878957870938253,
+      "In_HHS_Care": 0.6913116334537269,
+      "Discharged_HHS": 0.6277554498885336
+    },
+    "In_CBP_Custody": {
+      "Apprehended_CBP": 0.9506036241568304,
+      "In_CBP_Custody": 1.0,
+      "Transferred_Out_CBP": 0.9250393040925359,
+      "In_HHS_Care": 0.6636623906221457,
+      "Discharged_HHS": 0.6021440563994304
+    },
+    "Transferred_Out_CBP": {
+      "Apprehended_CBP": 0.8878957870938253,
+      "In_CBP_Custody": 0.9250393040925359,
+      "Transferred_Out_CBP": 1.0,
+      "In_HHS_Care": 0.7138990081639648,
+      "Discharged_HHS": 0.65732201117121
+    },
+    "In_HHS_Care": {
+      "Apprehended_CBP": 0.6913116334537269,
+      "In_CBP_Custody": 0.6636623906221457,
+      "Transferred_Out_CBP": 0.7138990081639648,
+      "In_HHS_Care": 1.0,
+      "Discharged_HHS": 0.9208808606948663
+    },
+    "Discharged_HHS": {
+      "Apprehended_CBP": 0.6277554498885336,
+      "In_CBP_Custody": 0.6021440563994304,
+      "Transferred_Out_CBP": 0.65732201117121,
+      "In_HHS_Care": 0.9208808606948663,
+      "Discharged_HHS": 1.0
+    }
+  }
+}

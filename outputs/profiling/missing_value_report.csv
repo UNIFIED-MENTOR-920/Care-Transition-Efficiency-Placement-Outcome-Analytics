@@ -1,0 +1,7 @@
+Column,Missing_Count,Missing_Percentage,Non_Null_Count,Data_Type
+Date,0,0.0,720,datetime64[us]
+Apprehended_CBP,0,0.0,720,float64
+In_CBP_Custody,0,0.0,720,float64
+Transferred_Out_CBP,0,0.0,720,float64
+In_HHS_Care,0,0.0,720,int64
+Discharged_HHS,0,0.0,720,float64

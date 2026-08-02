@@ -1,0 +1,7 @@
+Target,Model,MAE,RMSE,MAPE,R2
+Transferred_Out_CBP,Linear Regression,5.5774,6.6789,75.47,-1.0019
+Transferred_Out_CBP,Random Forest,5.5774,6.6789,75.47,-1.0019
+Discharged_HHS,Linear Regression,19.941,22.7309,281.94,-28.9344
+Discharged_HHS,Random Forest,19.941,22.7309,281.94,-28.9344
+In_HHS_Care,Linear Regression,58.0191,65.3798,2.51,0.5923
+In_HHS_Care,Random Forest,58.0191,65.3798,2.51,0.5923
